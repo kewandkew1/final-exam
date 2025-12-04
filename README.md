@@ -5,7 +5,7 @@ Features - class Person : have a introduce
            class Customer : return a new DeliveryOrder
            class Driver: tell us who is driver by useing what vehicle
            class DeliveryOrder - show summary of order who is customer who is driver what is item and status
-How to run - you choose to make 2 customer item and 1 driver 
+How to run - you choose to make 2 customer , item and 1 driver 
             and you can run it
 structure - Class Person
             Attributes: name
