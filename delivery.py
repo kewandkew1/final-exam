@@ -15,12 +15,16 @@ class Customer(Person):
 
 
 class Driver(Person):
-    def __init__(self,name,vehicle):
+    def __init__(self,name,vehicle,customer):
         super().__init__(name)
         self.vehicle = vehicle
+        self.customer = customer
 
     def deliver(self,order):
-        print(f'{self.name} is  delivering {self.item} to <customer_name> using {self.vehicle}.')
+        print(f'{self.name} is  delivering {order} to {self.customer.name} using {self.vehicle}.')
+    
+    def final(self,order):
+        print(f'Order for {order} → delivered')
 
 class DeliveryOrder:
     def __init__(self,customer,item,status = 'preparing'):
@@ -38,8 +42,23 @@ class DeliveryOrder:
 
 c1 = Customer('Alice','ku')
 c2 = Customer('Bob','ku')
-d1 = Driver('David','motorcycle')
+d1 = Driver('David','motorcycle',c1)
+d2 = Driver('David','motorcycle',c2)
+order1 = DeliveryOrder(c1,'labtop')
+order2 = DeliveryOrder(c2,'phone')
 c1.introduce()
 c2.introduce()
 d1.introduce()
 print()
+order1.assign_driver('David')
+print(order1.summary())
+print()
+order2.assign_driver('David')
+print(order2.summary())
+print()
+d1.deliver('labtop')
+d1.deliver('phone')
+print()
+print('Final Status:')
+d1.final('labtop')
+d2.final('phone')
